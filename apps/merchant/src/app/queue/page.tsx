@@ -1,13 +1,13 @@
 'use client';
 
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState, useCallback, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { QueueEntry, Outlet, QueueUpdatePayload, TokenCalledPayload } from '@spotly/types';
 import api from '@/lib/api';
 import { joinOutletRoom, leaveOutletRoom, getSocket } from '@/lib/socket';
 import Link from 'next/link';
 
-export default function QueuePage() {
+function QueueContent() {
   const searchParams = useSearchParams();
   const outletId = searchParams.get('outletId') ?? '';
 
@@ -199,5 +199,13 @@ export default function QueuePage() {
         </div>
       </main>
     </div>
+  );
+}
+
+export default function QueuePage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-gray-950 flex items-center justify-center"><div className="w-8 h-8 border-2 border-brand-500 border-t-transparent rounded-full animate-spin" /></div>}>
+      <QueueContent />
+    </Suspense>
   );
 }

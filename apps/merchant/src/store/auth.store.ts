@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { auth } from '@/lib/firebase';
+import { getFirebaseAuth } from '@/lib/firebase';
 import {
   GoogleAuthProvider,
   signInWithPopup,
@@ -23,7 +23,7 @@ export const useAuthStore = create<AuthState>()((set) => ({
 
   signInWithGoogle: async () => {
     const provider = new GoogleAuthProvider();
-    const result = await signInWithPopup(auth, provider);
+    const result = await signInWithPopup(getFirebaseAuth(), provider);
     set({ user: result.user });
     // Register as MERCHANT on backend
     try {
@@ -32,7 +32,7 @@ export const useAuthStore = create<AuthState>()((set) => ({
   },
 
   signOut: async () => {
-    await firebaseSignOut(auth);
+    await firebaseSignOut(getFirebaseAuth());
     set({ user: null });
   },
 }));
