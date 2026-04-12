@@ -2,6 +2,7 @@ services:
   # ─── 1. BACKEND (NestJS API) ───
   - type: web
     name: spotly-api
+    plan: free
     env: node
     buildCommand: pnpm install && pnpm turbo run build --filter=@spotly/api
     startCommand: pnpm --filter @spotly/api start
@@ -22,6 +23,7 @@ services:
   # ─── 2. CONSUMER FRONTEND (Next.js) ───
   - type: web
     name: spotly-consumer
+    plan: free
     env: node
     buildCommand: pnpm install && pnpm turbo run build --filter=@spotly/consumer
     startCommand: pnpm --filter @spotly/consumer start -p $PORT
@@ -49,6 +51,7 @@ services:
   # ─── 3. MERCHANT FRONTEND (Next.js) ───
   - type: web
     name: spotly-merchant
+    plan: free
     env: node
     buildCommand: pnpm install && pnpm turbo run build --filter=@spotly/merchant
     startCommand: pnpm --filter @spotly/merchant start -p $PORT
