@@ -6,7 +6,7 @@ import * as path from 'path';
 @Injectable()
 export class FirebaseService implements OnModuleInit {
   private readonly logger = new Logger(FirebaseService.name);
-  private _app: admin.app.App;
+  private _app!: admin.app.App;
 
   onModuleInit() {
     if (admin.apps.length > 0) {
