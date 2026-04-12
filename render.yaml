@@ -2,10 +2,13 @@ services:
   # ─── 1. BACKEND (NestJS API) ───
   - type: web
     name: spotly-api
+    plan: free
     env: node
     buildCommand: pnpm install && pnpm turbo run build --filter=@spotly/api
     startCommand: pnpm --filter @spotly/api start
     envVars:
+      - key: PNPM_VERSION
+        value: 9.1.0
       - key: NODE_VERSION
         value: 20
       - key: PORT
@@ -14,18 +17,23 @@ services:
         value: https://spotly-consumer.onrender.com
       - key: MERCHANT_URL
         value: https://spotly-merchant.onrender.com
-      # (IMPORTANT): In the Render Dashboard, you MUST manually add these 3 variables:
-      # - FIREBASE_PROJECT_ID
-      # - FIREBASE_CLIENT_EMAIL
-      # - FIREBASE_PRIVATE_KEY
+      - key: FIREBASE_PROJECT_ID
+        value: spotly-d321e
+      - key: FIREBASE_CLIENT_EMAIL
+        value: firebase-adminsdk-fbsvc@spotly-d321e.iam.gserviceaccount.com
+      - key: FIREBASE_PRIVATE_KEY
+        value: "-----BEGIN PRIVATE KEY-----\\nMIIEvwIBADANBgkqhkiG9w0BAQEFAASCBKkwggSlAgEAAoIBAQDSsWHX2jCCnktR\\ny2s0jRvPiUYY1A7ZsRmqe1vq2TLvyYWoesZJQR7dA0CTk0B5u+S2ZmDpfdQWKsru\\n1rrzBppvY1F1jy0cfrr5sBZpWRjrWxZM7Kuvm26kXqmnIZhJSBnb05W61lBDjdpy\\n1kVAWViHv+GW1kDESuBIXa2S95h2M9DqGnYqfqxgChWurcSdggpItw/6e4OmrvVd\\njdaZSsjE0O/0c6KrwdiKx5onkoBMd6hxuJjvIJ+5mpcoyS7tCpCpmpU7qvXTMkxz\\n2Al62l3z080agsRNG7+Tz5ssZzD1OtjmHZ+woAnSZePUGYv2Xp3EtjdtLuJOdspv\\nzloZC4ElAgMBAAECggEAISlQGBQ8bGKTwkT9E6FeDjUx9jhyOes4+e8+kWEsNjeG\\ntPTV/rOkMu8PG+siS8a6AcdtW3K1jeOgWyUq+ZNBfWSpbpJhbEm6DhCcBmrClFCa\\n2vKpNxOEv5QyqZ6NBIO3pjTQLT8MFQXfqxF0huNJHtyhmgcQ3JRYZqtv5WDY+0l1\\nbXJtOxwTf/+2e7ln94qtx58OmHTqPFnGobC21BcHsk4kLE5cAvGwfqVg2608ln26\\noS5IivP9lBRVdQanU5jSZwGTe/G8fV8W50kMgBeEQQiiLmynlGUiXbc7a1jWBfqp\\nX5VBr8ISiXKDDYIshp7GX6G8XWEz41c2EaOarAwdAQKBgQDpeGEblXM4Utzn7x0w\\noMTTtnGIwVjYRbTcoE6rSVthopiYf0urkZMbRpCKH825lGpk1N0Nl2mtOL7athgf\\nOZEaf4g6fA8MJey91BlUdPk66U+ayAJoC5/M2JtiE92X9QyOJbd60TsnwcVImIAr\\nbwFbNyl9oQUrZPndHbXiorb2ZQKBgQDnBlB64dl6pri4OSCOZ4ptVna2ainf1oQJ\\najJGkUj6JgVz0FM3LOcnFUMcnKBDFv+ccHwZq1a9F8FdqIUGaa+qI1JZOL3HZnNw\\nb4yUYi2RhKZQ+KnbOX/zKCp9rdZs+k6Fqfj2Q33xMPCCNy0FFCaPjcU2TsRmXQoI\\nhnIAykVTwQKBgQDG4CZIKux1JBDM+SCyVaCUf6sCxUB7KhXAgkXBHsHaz3iRHo5E\\n3cKjz148ao8B8G0Y60JJ25rHVbkt8UNnBdCW8+AFgbwHqx6ZLV1OVj4fcrK+tHVo\\nT86V3kWuLCHs2W8SfwpmcmijmyoEhvNXDD3ph3mubEVNC7zUIATZw6V7CQKBgQCT\\nVc+VztuoARPlSWmd6CK8QFxNUb+K5YAnkPanUpi8D+uCROYNVjHFFyZJ5QnAP7ac\\nypAavs7+oVvMo2DTCivh0cz+4dUGiiwtFLcPGt385CA9m5iYGz+ij4cpx+fscGYL\\nkK8aP0jevVtlcFLh3kwJWVzgmbNfpQ51CWlDX7x/AQKBgQCHTfItqZha1YEEI+9D\\nQ6vLFf6Nu1csPEnCwUKfvEG1fSCokQ8hIG1UNpFQQsSkRubtvuk719zggroAjbXE\\nNBwmzWnNOxuq0WDp/HAKxsti+riDZwIUVcQr4gn1v/Jh0RjHAo+Ejb+VVbebYWDx\\nHSNxkzyhMRuOQ120X6bzoHCRUQ==\\n-----END PRIVATE KEY-----\\n"
 
   # ─── 2. CONSUMER FRONTEND (Next.js) ───
   - type: web
     name: spotly-consumer
+    plan: free
     env: node
     buildCommand: pnpm install && pnpm turbo run build --filter=@spotly/consumer
-    startCommand: pnpm --filter @spotly/consumer start -p $PORT
+    startCommand: pnpm --filter @spotly/consumer start
     envVars:
+      - key: PNPM_VERSION
+        value: 9.1.0
       - key: NODE_VERSION
         value: 20
       - key: NEXT_PUBLIC_API_URL
@@ -49,10 +57,13 @@ services:
   # ─── 3. MERCHANT FRONTEND (Next.js) ───
   - type: web
     name: spotly-merchant
+    plan: free
     env: node
     buildCommand: pnpm install && pnpm turbo run build --filter=@spotly/merchant
-    startCommand: pnpm --filter @spotly/merchant start -p $PORT
+    startCommand: pnpm --filter @spotly/merchant start
     envVars:
+      - key: PNPM_VERSION
+        value: 9.1.0
       - key: NODE_VERSION
         value: 20
       - key: NEXT_PUBLIC_API_URL
