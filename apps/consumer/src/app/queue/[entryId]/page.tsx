@@ -11,7 +11,7 @@ export default function QueueTrackerPage() {
   const { entryId } = useParams<{ entryId: string }>();
   const router = useRouter();
   const { user } = useAuthStore();
-  const { myEntry, entries, currentToken, getEntry, leaveQueue, handleQueueUpdate, handleTokenCalled } =
+  const { myEntry, entries, currentToken, leaveQueue, handleQueueUpdate, handleTokenCalled } =
     useQueueStore();
 
   // Fetch latest entry state on mount

@@ -13,7 +13,10 @@ import { QueueUpdatePayload, TokenCalledPayload } from '@spotly/types';
 
 @WebSocketGateway({
   cors: {
-    origin: ['http://localhost:3000', 'http://localhost:3002'],
+    origin: [
+      process.env.CONSUMER_URL ?? 'http://localhost:3000',
+      process.env.MERCHANT_URL ?? 'http://localhost:3002',
+    ],
     credentials: true,
   },
   namespace: '/',
